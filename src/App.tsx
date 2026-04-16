@@ -1,10 +1,10 @@
-import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { MaxRectsPacker } from 'maxrects-packer';
 import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
 import {
   UploadCloud, Download, Trash2, Image as ImageIcon,
-  Settings2, Info, ZoomIn, ZoomOut, Layers, AlertTriangle,
+  Settings2, ZoomIn, ZoomOut, Layers, AlertTriangle,
   CheckCircle2, Package, FolderOpen, Save
 } from 'lucide-react';
 import './App.css';
@@ -223,7 +223,7 @@ export default function App() {
       return;
     }
 
-    const { scale, trimTransparency, sortBy, maxWidth, maxHeight, padding, border, powerOfTwo, square, backgroundColor, atlasName, fixedSize } = settings;
+    const { scale, trimTransparency, sortBy, maxWidth, maxHeight, padding, border, powerOfTwo, square, backgroundColor, fixedSize } = settings;
     const sorted = sortImages(images, sortBy);
 
     const inputs: any[] = sorted.map(img => {
